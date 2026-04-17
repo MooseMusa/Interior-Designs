@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Interior 254 | Premium Interiors & Architectural Finishes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── CORPORATE PALETTE ── */
+    --navy:        #0B1929;
+    --navy2:       #0F2035;
+    --navy3:       #162840;
+    --navy4:       #1D3250;
+    --steel:       #1E4D7B;
+    --steel-light: #2B6CB0;
+    --steel-pale:  #4A90C4;
+    --accent:      #C8A96E;        /* warm brass — restrained luxury */
+    --accent-dim:  rgba(200,169,110,0.12);
+    --accent-line: rgba(200,169,110,0.25);
+    --white:       #F5F7FA;
+    --off-white:   #EEF1F5;
+    --light:       #D6DCE6;
+    --text-muted:  #6B7F96;
+    --text-mid:    #9AAEC4;
+    --border:      rgba(255,255,255,0.06);
+    --border-steel:rgba(44,107,176,0.2);
+    --shadow:      0 4px 32px rgba(0,0,0,0.45);
+    --shadow-lg:   0 12px 60px rgba(0,0,0,0.55);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--light);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── SUBTLE NOISE GRAIN ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9996;
+  }
+
+  /* ── CURSOR ── */
+  * { cursor: none; }
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.22s ease, height 0.22s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 30px; height: 30px;
+    border: 1px solid rgba(200,169,110,0.45);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ═══════════════════════════════════
+     NAV
+  ═══════════════════════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 0 60px;
+    height: 76px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(11,25,41,0.0);
+    transition: background 0.4s ease, box-shadow 0.4s ease, height 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(11,25,41,0.97);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.05), var(--shadow);
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--steel);
+    border: 1px solid var(--accent-line);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo-text span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--steel);
+    border: 1px solid var(--steel-light);
+    color: var(--white);
+    padding: 10px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-cta:hover {
+    background: var(--steel-light);
+    border-color: var(--steel-pale);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(44,107,176,0.35);
+  }
+
+  /* ═══════════════════════════════════
+     HERO
+  ═══════════════════════════════════ */
+  #hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+
+  /* Deep corporate grid */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(44,107,176,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(44,107,176,0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 90% 90% at 45% 55%, black 20%, transparent 100%);
+  }
+
+  .hero-radial {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 20% 60%, rgba(30,77,123,0.45) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 80% 30%, rgba(15,32,53,0.6) 0%, transparent 60%),
+                linear-gradient(160deg, var(--navy) 0%, var(--navy2) 50%, var(--navy3) 100%);
+  }
+
+  /* Image panel — right side */
+  .hero-image-panel {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    overflow: hidden;
+  }
+  .hero-image-panel::before {
+    content: '';
+    position: absolute; inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(to right, var(--navy) 0%, rgba(11,25,41,0.2) 35%),
+      linear-gradient(to top, var(--navy) 0%, transparent 30%),
+      linear-gradient(to bottom, var(--navy) 0%, transparent 15%);
+  }
+  .hero-img-actual {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.35) brightness(0.55) hue-rotate(190deg);
+    display: block;
+    transition: filter 0.6s ease;
+  }
+  .hero-image-panel:hover .hero-img-actual {
+    filter: saturate(0.5) brightness(0.65) hue-rotate(190deg);
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 63px, rgba(44,107,176,0.06) 63px, rgba(44,107,176,0.06) 64px),
+      repeating-linear-gradient(90deg, transparent, transparent 63px, rgba(44,107,176,0.06) 63px, rgba(44,107,176,0.06) 64px),
+      linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 60%, var(--navy4) 100%);
+    display: none; align-items: center; justify-content: center;
+  }
+
+  /* Hero diagonal accent line */
+  .hero-accent-line {
+    position: absolute;
+    top: 0; right: 48%;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, var(--accent-line) 30%, var(--accent-line) 70%, transparent 100%);
+    z-index: 3;
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 0 80px;
+    max-width: 660px;
+    z-index: 4;
+    padding-top: 76px; /* nav height offset */
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+  .eyebrow-rule { width: 40px; height: 1px; background: var(--accent); }
+  .eyebrow-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6.5vw, 6rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+    color: var(--white);
+    animation: fadeUp 0.9s ease 0.35s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero-title .rule-word {
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(213,220,230,0.2);
+  }
+
+  .hero-descriptor {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+  .hero-descriptor-line {
+    width: 2px; height: 80px;
+    background: linear-gradient(to bottom, var(--steel-light), transparent);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .hero-descriptor-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.65s both;
+  }
+  .btn-primary {
+    background: var(--steel);
+    color: var(--white);
+    padding: 16px 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid var(--steel-light);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--steel-light);
+    transform: translateX(-101%);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover { border-color: var(--steel-pale); transform: translateY(-2px); box-shadow: 0 10px 40px rgba(30,77,123,0.5); }
+  .btn-primary:hover::before { transform: translateX(0); }
+
+  .btn-outline-accent {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    padding: 16px 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+  .btn-outline-accent:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 44px; left: 80px;
+    display: flex; align-items: center; gap: 14px;
+    animation: fadeUp 0.9s ease 1.1s both;
+  }
+  .scroll-track { display: flex; flex-direction: column; gap: 5px; }
+  .scroll-dot {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: var(--accent);
+    animation: scrollDots 1.8s ease-in-out infinite;
+  }
+  .scroll-dot:nth-child(2) { animation-delay: 0.3s; opacity: 0.5; }
+  .scroll-dot:nth-child(3) { animation-delay: 0.6s; opacity: 0.2; }
+  .scroll-label {
+    font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted); writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px; bottom: 52px;
+    display: flex; gap: 48px;
+    animation: fadeUp 0.9s ease 0.85s both;
+    z-index: 5;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 700;
+    color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 0.58rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 6px;
+  }
+
+  /* ═══════════════════════════════════
+     TICKER
+  ═══════════════════════════════════ */
+  .ticker-wrap {
+    background: var(--steel);
+    padding: 13px 0;
+    overflow: hidden; white-space: nowrap;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .ticker-track {
+    display: inline-flex; gap: 0;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 28px;
+    padding-right: 28px;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,247,250,0.8); font-weight: 500;
+  }
+  .ticker-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0; opacity: 0.7;
+  }
+
+  /* ═══════════════════════════════════
+     SECTION COMMONS
+  ═══════════════════════════════════ */
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px; font-weight: 500;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 700; line-height: 1.05;
+    margin-bottom: 20px; color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+  /* ═══════════════════════════════════
+     SERVICES
+  ═══════════════════════════════════ */
+  #services {
+    background: var(--navy2);
+    padding: 130px 80px;
+  }
+  .services-top {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 80px; align-items: end; margin-bottom: 80px;
+  }
+  .services-desc {
+    color: var(--text-muted); line-height: 1.95; font-size: 0.88rem;
+  }
+  .services-desc strong { color: var(--text-mid); font-weight: 500; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.04);
+  }
+  .service-card {
+    background: var(--navy2);
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.4s ease;
+  }
+  .service-card:hover { background: var(--navy3); }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--steel-light), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: rgba(44,107,176,0.1);
+    line-height: 1; margin-bottom: 16px; letter-spacing: -0.04em;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(44,107,176,0.2); }
+
+  .service-icon {
+    width: 42px; height: 42px;
+    border: 1px solid var(--border-steel);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .service-card:hover .service-icon { border-color: var(--steel-light); background: rgba(30,77,123,0.2); }
+  .service-icon svg { width: 18px; height: 18px; stroke: var(--steel-pale); fill: none; stroke-width: 1.5; }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    margin-bottom: 12px; color: var(--white); letter-spacing: 0;
+  }
+  .service-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+
+  /* ═══════════════════════════════════
+     PORTFOLIO
+  ═══════════════════════════════════ */
+  #portfolio { background: var(--navy); padding: 130px 80px; }
+
+  .portfolio-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 52px; gap: 40px; flex-wrap: wrap;
+  }
+  .portfolio-filter { display: flex; gap: 4px; flex-wrap: wrap; }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    padding: 9px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s; font-weight: 400;
+  }
+  .filter-btn.active { border-color: var(--steel-light); color: var(--steel-pale); background: rgba(30,77,123,0.15); }
+  .filter-btn:hover:not(.active) { border-color: rgba(255,255,255,0.15); color: var(--light); }
+
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  }
+  .portfolio-item {
+    position: relative; overflow: hidden; aspect-ratio: 4/3;
+    background: var(--navy3);
+  }
+  .portfolio-item.large { grid-column: span 2; aspect-ratio: 16/9; }
+
+  .portfolio-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.5s;
+    filter: saturate(0.4) brightness(0.75) hue-rotate(180deg);
+  }
+  .portfolio-item:hover img {
+    transform: scale(1.07);
+    filter: saturate(0.65) brightness(0.85) hue-rotate(180deg);
+  }
+
+  /* Portfolio placeholder cells */
+  .portfolio-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .portfolio-item:hover .portfolio-placeholder { transform: scale(1.04); }
+
+  .ph-1  { background: linear-gradient(135deg, #0c1a28 0%, #162337 100%); }
+  .ph-2  { background: linear-gradient(135deg, #0b1c2d 0%, #142538 100%); }
+  .ph-3  { background: linear-gradient(135deg, #0d1b2a 0%, #162438 100%); }
+  .ph-4  { background: linear-gradient(160deg, #0b1a2c 0%, #13233a 100%); }
+  .ph-5  { background: linear-gradient(135deg, #0c1d2e 0%, #14263c 100%); }
+  .ph-6  { background: linear-gradient(135deg, #0a1b2e 0%, #11243e 100%); }
+  .ph-7  { background: linear-gradient(160deg, #0d1c2e 0%, #152438 100%); }
+  .ph-8  { background: linear-gradient(135deg, #0b1b2d 0%, #13243b 100%); }
+  .ph-9  { background: linear-gradient(135deg, #0c1c2d 0%, #14253b 100%); }
+  .ph-10 { background: linear-gradient(160deg, #0b1a2c 0%, #122339 100%); }
+  .ph-11 { background: linear-gradient(135deg, #0c1b2c 0%, #142439 100%); }
+  .ph-12 { background: linear-gradient(135deg, #0a1c2e 0%, #12253e 100%); }
+  .ph-13 { background: linear-gradient(160deg, #0c1a2b 0%, #152339 100%); }
+  .ph-14 { background: linear-gradient(135deg, #0b1c2d 0%, #132540 100%); }
+  .ph-15 { background: linear-gradient(135deg, #0d1b2c 0%, #15243b 100%); }
+  .ph-16 { background: linear-gradient(160deg, #0b1b2e 0%, #12243e 100%); }
+
+  .ph-lines {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 36px, rgba(44,107,176,0.05) 36px, rgba(44,107,176,0.05) 37px);
+  }
+  .ph-corner {
+    position: absolute; top: 18px; right: 18px;
+    width: 28px; height: 28px;
+    border-top: 1px solid rgba(200,169,110,0.2);
+    border-right: 1px solid rgba(200,169,110,0.2);
+  }
+  .ph-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -58%); opacity: 0.1; }
+  .ph-icon svg { width: 52px; height: 52px; stroke: var(--steel-pale); fill: none; stroke-width: 0.75; }
+  .ph-label { position: absolute; bottom: 24px; left: 24px; right: 24px; }
+  .ph-cat-text { font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 500; }
+  .ph-name-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); }
+
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(7,18,33,0.96) 0%, transparent 55%);
+    opacity: 0; transition: opacity 0.4s; z-index: 2;
+    display: flex; align-items: flex-end; padding: 28px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-cat { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
+  .portfolio-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--white); }
+
+  /* ═══════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════ */
+  #about {
+    background: var(--navy2);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 0; min-height: 680px;
+  }
+  .about-visual { position: relative; overflow: hidden; }
+  .about-visual img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(0.3) brightness(0.6) hue-rotate(185deg);
+    transition: filter 0.5s, transform 0.7s ease;
+  }
+  .about-visual:hover img { filter: saturate(0.5) brightness(0.7) hue-rotate(185deg); transform: scale(1.03); }
+  .about-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(30,77,123,0.12) 0%, transparent 60%),
+                linear-gradient(to right, transparent 70%, var(--navy2) 100%);
+    pointer-events: none;
+  }
+  .about-placeholder {
+    width: 100%; height: 100%; min-height: 680px;
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 50%, var(--navy4) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(-45deg, transparent, transparent 48px, rgba(44,107,176,0.04) 48px, rgba(44,107,176,0.04) 49px);
+  }
+  .about-ph-badge {
+    position: absolute; top: 56px; left: 56px;
+    border: 1px solid var(--accent-line); padding: 22px 28px; text-align: center;
+    background: rgba(11,25,41,0.6); backdrop-filter: blur(8px);
+  }
+  .about-ph-badge-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--accent); line-height: 1; font-weight: 700; }
+  .about-ph-badge-text { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
+  .about-ph-emblem { position: absolute; bottom: 32px; right: 32px; font-family: 'Playfair Display', serif; font-size: 7rem; font-weight: 700; color: rgba(44,107,176,0.07); letter-spacing: -0.04em; line-height: 1; }
+
+  .about-content {
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-text { color: var(--text-muted); line-height: 2; font-size: 0.88rem; margin-bottom: 24px; }
+  .about-text strong { color: var(--text-mid); font-weight: 500; }
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.04); margin-top: 52px;
+  }
+  .highlight {
+    background: var(--navy2); padding: 26px 22px; transition: background 0.3s;
+    border-left: 2px solid transparent; transition: all 0.3s;
+  }
+  .highlight:hover { background: var(--navy3); border-left-color: var(--steel-light); }
+  .highlight-val { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 7px; }
+  .highlight-label { font-size: 0.62rem; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; font-weight: 400; }
+
+  /* ═══════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════ */
+  #contact { background: var(--navy); padding: 130px 80px; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 100px; align-items: start; margin-top: 72px;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 22px;
+    margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .contact-item:hover { padding-left: 6px; }
+  .contact-icon {
+    width: 44px; height: 44px; border: 1px solid var(--border-steel);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.1rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-item:hover .contact-icon { border-color: var(--steel-light); background: rgba(30,77,123,0.2); }
+  .contact-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
+  .contact-val { font-size: 0.88rem; color: var(--light); line-height: 1.6; }
+  .contact-val a { color: var(--light); text-decoration: none; transition: color 0.3s; }
+  .contact-val a:hover { color: var(--accent); }
+
+  .social-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 44px; }
+  .social-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; border: 1px solid var(--border);
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.3s; position: relative; overflow: hidden; font-weight: 400;
+  }
+  .social-link::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(30,77,123,0.15);
+    transform: translateX(-100%); transition: transform 0.35s ease;
+  }
+  .social-link span { position: relative; z-index: 1; }
+  .social-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; position: relative; z-index: 1; }
+  .social-link:hover { border-color: var(--steel-light); color: var(--steel-pale); }
+  .social-link:hover::before { transform: translateX(0); }
+
+  /* QR */
+  .qr-section {
+    background: var(--navy3); padding: 52px;
+    border: 1px solid var(--border-steel); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .qr-section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(to right, transparent, var(--steel-light), transparent);
+  }
+  .qr-corner { position: absolute; bottom: 18px; right: 18px; width: 26px; height: 26px; border-bottom: 1px solid var(--border-steel); border-right: 1px solid var(--border-steel); }
+  .qr-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; color: var(--white); font-weight: 600; }
+  .qr-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 32px; }
+  .qr-container { width: 192px; height: 192px; background: white; margin: 0 auto 24px; padding: 12px; display: flex; align-items: center; justify-content: center; }
+  .qr-number { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .qr-hint { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.1em; }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #16a34a; color: white;
+    padding: 15px 36px; font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; margin-top: 24px; transition: all 0.3s; font-weight: 600;
+  }
+  .wa-btn:hover { background: #15803d; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(22,163,74,0.35); }
+
+  /* ═══════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════ */
+  footer {
+    background: var(--navy2); border-top: 1px solid var(--border);
+    padding: 36px 80px; display: flex; align-items: center;
+    justify-content: space-between; gap: 24px;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); font-weight: 600; }
+  .footer-logo span { color: var(--accent); }
+  .footer-divider { width: 50px; height: 1px; background: var(--border-steel); }
+  .footer-text { font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.1em; }
+
+  /* WA FLOAT */
+  .wa-float {
+    position: fixed; bottom: 36px; right: 36px;
+    width: 54px; height: 54px; background: #16a34a; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 300; box-shadow: 0 4px 20px rgba(22,163,74,0.4);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 36px rgba(22,163,74,0.55); }
+  .wa-float svg { width: 26px; height: 26px; fill: white; }
+
+  /* ═══════════════════════════════════
+     ANIMATIONS
+  ═══════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollDots {
+    0%, 100% { opacity: 0.2; } 50% { opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); } to { transform: translateX(-50%); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ═══════════════════════════════════
+     MOBILE
+  ═══════════════════════════════════ */
+  @media (max-width: 960px) {
+    nav { padding: 0 28px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 28px; padding-top: 76px; max-width: 100%; }
+    .hero-image-panel { display: none; }
+    .hero-accent-line { display: none; }
+    .hero-stats { right: 28px; gap: 28px; }
+    .hero-scroll { left: 28px; }
+    #services { padding: 80px 28px; }
+    .services-top { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    #portfolio { padding: 80px 28px; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item.large { grid-column: 1 / -1; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { min-height: 320px; }
+    .about-placeholder { min-height: 320px; }
+    .about-content { padding: 64px 28px; }
+    #contact { padding: 80px 28px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 28px; }
+    .hero-scroll { display: none; }
+    .hero-stats { display: none; }
+  }
+  @media (max-width: 560px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item.large { aspect-ratio: 4/3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WA Float -->
+<a href="https://wa.me/254704886564" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><polygon points="12,2 22,20 2,20"/></svg>
+    </div>
+    <div class="nav-logo-text">Brian <span>Interior</span> 254</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/254704886564" target="_blank" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-image-panel">
+    <img
+      class="hero-img-actual"
+      src="IMG-20260415-WA0041.jpg"
+      alt="Brian Interior 254 — Curtain Wall Facade"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    >
+    <div class="hero-img-placeholder"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-rule"></div>
+      <div class="eyebrow-text">Nairobi, Kenya &middot; Est. 2020</div>
+    </div>
+    <h1 class="hero-title">
+      Crafting<br>
+      <em>Spaces</em><br>
+      <span class="rule-word">That Endure</span>
+    </h1>
+    <div class="hero-descriptor">
+      <div class="hero-descriptor-line"></div>
+      <p class="hero-descriptor-text">Premium architectural glass, aluminium systems,<br>bespoke staircases and luxury finishes.<br>Every project, a masterpiece.</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary"><span>View Our Work</span></a>
+      <a href="#contact" class="btn-outline-accent">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-track">
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+      <div class="scroll-dot"></div>
+    </div>
+    <div class="scroll-label">Scroll</div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Projects Done</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Active</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot"></span>Curtain Walling</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Glass Balustrades</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Aluminium Doors &amp; Windows</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Shower Enclosures</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Bespoke Staircases</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Glass Canopies &amp; Skylights</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Interior Fit-Out</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Nairobi &middot; East Africa</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Curtain Walling</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Glass Balustrades</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Aluminium Doors &amp; Windows</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Shower Enclosures</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Bespoke Staircases</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Glass Canopies &amp; Skylights</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Interior Fit-Out</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Nairobi &middot; East Africa</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-top">
+    <div>
+      <div class="section-label reveal">Our Expertise</div>
+      <h2 class="section-title reveal">What We <em>Do Best</em></h2>
+    </div>
+    <p class="services-desc reveal">From soaring <strong>curtain walls</strong> to bespoke <strong>bathroom enclosures</strong>, Brian Interior 254 delivers architectural precision with artisan craftsmanship across every surface of your space.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+      <div class="service-name">Curtain Walling</div>
+      <div class="service-desc">High-performance glazed façade systems for commercial and residential buildings, engineered for elegance and weather resistance.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+      <div class="service-name">Aluminium Doors &amp; Windows</div>
+      <div class="service-desc">Custom-fabricated aluminium double doors, sliding systems, and window frames with precision-fit glass panels.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="7" x2="21" y2="7"/><line x1="6" y1="7" x2="6" y2="21"/><line x1="12" y1="7" x2="12" y2="21"/><line x1="18" y1="7" x2="18" y2="21"/></svg></div>
+      <div class="service-name">Glass Balustrades</div>
+      <div class="service-desc">Frameless and semi-frameless glass railings for balconies, staircases, and terraces — sleek, safe, and timeless.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M4 8h16M4 16h16"/><circle cx="16" cy="5.5" r="1"/></svg></div>
+      <div class="service-name">Shower Enclosures</div>
+      <div class="service-desc">Frameless sliding and hinged shower cubicles with chrome hardware and tempered safety glass for luxury bathrooms.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="13" width="20" height="8"/><path d="M4 13V4h16v9"/><line x1="12" y1="4" x2="12" y2="13"/></svg></div>
+      <div class="service-name">Interior Fit-Out</div>
+      <div class="service-desc">Bespoke TV walls, feature ceilings, and interior gypsum designs that transform living spaces into curated experiences.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-9 9 9"/><path d="M5 9v11h14V9"/></svg></div>
+      <div class="service-name">Glass Canopies &amp; Skylights</div>
+      <div class="service-desc">Structural glass roofing, pergola canopies, and skylight installations that flood your space with natural light.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label reveal">Portfolio</div>
+      <h2 class="section-title reveal">Our <em>Signature</em> Projects</h2>
+    </div>
+    <div class="portfolio-filter reveal">
+      <button class="filter-btn active" onclick="filterPortfolio('all',this)">All Work</button>
+      <button class="filter-btn" onclick="filterPortfolio('glass',this)">Glass &amp; Glazing</button>
+      <button class="filter-btn" onclick="filterPortfolio('stairs',this)">Staircases</button>
+      <button class="filter-btn" onclick="filterPortfolio('interior',this)">Interiors</button>
+      <button class="filter-btn" onclick="filterPortfolio('exterior',this)">Exterior</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <div class="portfolio-item large reveal" data-cat="exterior">
+      <img src="IMG-20260415-WA0041.jpg" alt="Curtain Walling System" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-1"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48"/><line x1="8" y1="24" x2="56" y2="24"/><line x1="8" y1="40" x2="56" y2="40"/><line x1="24" y1="8" x2="24" y2="56"/><line x1="40" y1="8" x2="40" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Exterior · Glass Facade</div><div class="ph-name-text">Curtain Walling System</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Exterior · Glass Facade</div><div class="portfolio-name">Curtain Walling System</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="glass">
+      <img src="IMG-20260415-WA0048.jpg" alt="Aluminium Double Door" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-2"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="8" y="4" width="48" height="56"/><line x1="32" y1="4" x2="32" y2="60"/><line x1="8" y1="32" x2="56" y2="32"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Aluminium · Doors</div><div class="ph-name-text">Aluminium Double Door</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Aluminium · Doors</div><div class="portfolio-name">Aluminium Double Door</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="exterior">
+      <img src="IMG-20260415-WA0044.jpg" alt="Pergola Glass Shade" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-3"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M4 28l28-24 28 24"/><rect x="16" y="28" width="32" height="28"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Exterior · Canopy</div><div class="ph-name-text">Pergola Glass Shade</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Exterior · Canopy</div><div class="portfolio-name">Pergola Glass Shade</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="exterior">
+      <img src="IMG-20260415-WA0060.jpg" alt="Residential Glass Balustrade" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-4"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><line x1="8" y1="56" x2="56" y2="56"/><line x1="8" y1="16" x2="56" y2="16"/><line x1="16" y1="16" x2="16" y2="56"/><line x1="32" y1="16" x2="32" y2="56"/><line x1="48" y1="16" x2="48" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Exterior · Glass Balustrade</div><div class="ph-name-text">Residential Glass Balustrade</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Exterior · Glass Balustrade</div><div class="portfolio-name">Residential Glass Balustrade</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="glass">
+      <img src="IMG-20260415-WA0043.jpg" alt="Frameless Shower Enclosure" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-5"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="10" y="4" width="44" height="52"/><path d="M10 16h44"/><circle cx="36" cy="10" r="3"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Glass · Bathroom</div><div class="ph-name-text">Frameless Shower Enclosure</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Glass · Bathroom</div><div class="portfolio-name">Frameless Shower Enclosure</div></div></div>
+    </div>
+
+    <div class="portfolio-item large reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0061.jpg" alt="Curved Glass Staircase Balustrade" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-6"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 L8 40 L20 40 L20 28 L32 28 L32 16 L44 16 L44 8"/><line x1="8" y1="56" x2="56" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Luxury</div><div class="ph-name-text">Curved Glass Staircase Balustrade</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Luxury</div><div class="portfolio-name">Curved Glass Staircase Balustrade</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0056.jpg" alt="Stainless Steel Stair Railing" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-7"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 L8 44 L20 44 L20 32 L32 32 L32 20 L44 20 L44 8"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Stainless Steel</div><div class="ph-name-text">Stainless Steel Stair Railing</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Stainless Steel</div><div class="portfolio-name">Stainless Steel Stair Railing</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="glass">
+      <img src="IMG-20260415-WA0054.jpg" alt="Glass Panel Balcony Railing" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-8"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><line x1="4" y1="52" x2="60" y2="52"/><rect x="12" y="16" width="40" height="36"/><line x1="4" y1="16" x2="60" y2="16"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Glass · Balcony</div><div class="ph-name-text">Glass Panel Balcony Railing</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Glass · Balcony</div><div class="portfolio-name">Glass Panel Balcony Railing</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0059.jpg" alt="Floating Hardwood Staircase" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-9"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 C8 40, 20 40, 20 28 C20 16, 36 12, 56 8"/><line x1="8" y1="56" x2="56" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Wood &amp; Glass</div><div class="ph-name-text">Floating Hardwood Staircase</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Wood &amp; Glass</div><div class="portfolio-name">Floating Hardwood Staircase</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="interior">
+      <img src="IMG-20260415-WA0049.jpg" alt="Statement TV Wall Unit" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-10"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="34"/><line x1="6" y1="46" x2="58" y2="46"/><line x1="24" y1="52" x2="40" y2="52"/><line x1="32" y1="46" x2="32" y2="52"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Interior · Living Room</div><div class="ph-name-text">Statement TV Wall Unit</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Interior · Living Room</div><div class="portfolio-name">Statement TV Wall Unit</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0052.jpg" alt="Commercial Stair Balustrade" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-11"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 L8 44 L24 44 L24 32 L40 32 L40 20 L56 20 L56 8"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Commercial</div><div class="ph-name-text">Commercial Stair Balustrade</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Commercial</div><div class="portfolio-name">Commercial Stair Balustrade</div></div></div>
+    </div>
+
+    <div class="portfolio-item large reveal" data-cat="glass">
+      <img src="IMG-20260415-WA0055.jpg" alt="Pyramid Glass Skylight" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-12"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><polygon points="32,8 4,56 60,56"/><line x1="32" y1="8" x2="32" y2="56"/><line x1="18" y1="32" x2="46" y2="32"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Glass · Roofing</div><div class="ph-name-text">Pyramid Glass Skylight</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Glass · Roofing</div><div class="portfolio-name">Pyramid Glass Skylight</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0050.jpg" alt="Modern Glass Staircase" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-13"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 L20 44 L32 32 L44 20 L56 8"/><line x1="8" y1="56" x2="56" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Contemporary</div><div class="ph-name-text">Modern Glass Staircase</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Contemporary</div><div class="portfolio-name">Modern Glass Staircase</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="interior">
+      <img src="IMG-20260415-WA0051.jpg" alt="Luxury Bedroom Fit-Out" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-14"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="4" y="28" width="56" height="28"/><path d="M4 28 C4 16, 12 12, 20 12 L44 12 C52 12, 60 16, 60 28"/><line x1="4" y1="40" x2="60" y2="40"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Interior · Bedroom</div><div class="ph-name-text">Luxury Bedroom Fit-Out</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Interior · Bedroom</div><div class="portfolio-name">Luxury Bedroom Fit-Out</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="exterior">
+      <img src="IMG-20260415-WA0046.jpg" alt="Residential Facade and Entrance" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-15"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M4 60 L4 24 L32 8 L60 24 L60 60"/><rect x="24" y="38" width="16" height="22"/><rect x="10" y="28" width="12" height="14"/><rect x="42" y="28" width="12" height="14"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Exterior · Residential</div><div class="ph-name-text">Residential Facade &amp; Entrance</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Exterior · Residential</div><div class="portfolio-name">Residential Facade &amp; Entrance</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="stairs">
+      <img src="IMG-20260415-WA0053.jpg" alt="Curved Marble Staircase" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-16"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><path d="M8 56 C20 56, 36 44, 36 30 C36 16, 44 8, 56 8"/><line x1="8" y1="56" x2="56" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Staircases · Marble</div><div class="ph-name-text">Curved Marble Staircase</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Staircases · Marble</div><div class="portfolio-name">Curved Marble Staircase</div></div></div>
+    </div>
+
+    <div class="portfolio-item reveal" data-cat="interior">
+      <img src="IMG-20260415-WA0047.jpg" alt="Designer Lounge Feature Wall" onerror="this.style.display='none'">
+      <div class="portfolio-placeholder ph-1" style="background:linear-gradient(135deg,#0b1a2c 0%,#132033 100%)"><div class="ph-lines"></div><div class="ph-icon"><svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48"/><line x1="4" y1="24" x2="60" y2="24"/><line x1="28" y1="8" x2="28" y2="56"/></svg></div><div class="ph-corner"></div><div class="ph-label"><div class="ph-cat-text">Interior · Lounge</div><div class="ph-name-text">Designer Lounge Feature Wall</div></div></div>
+      <div class="portfolio-overlay"><div><div class="portfolio-cat">Interior · Lounge</div><div class="portfolio-name">Designer Lounge Feature Wall</div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <img
+      src="IMG-20260415-WA0060.jpg"
+      alt="Brian Interior 254 Work"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+    >
+    <div class="about-visual-overlay"></div>
+    <div class="about-placeholder" style="display:none;">
+      <div class="about-ph-badge">
+        <div class="about-ph-badge-num">5+</div>
+        <div class="about-ph-badge-text">Years of<br>Excellence</div>
+      </div>
+      <div class="about-ph-emblem">254</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label reveal">About Us</div>
+    <h2 class="section-title reveal">Precision Meets <em>Artistry</em></h2>
+    <p class="about-text reveal">Brian Interior 254 is a premier <strong>architectural glass and interior solutions company</strong> based in Nairobi, Kenya. We specialize in delivering world-class glass systems, aluminium works, bespoke staircases, and interior fit-out solutions for residential and commercial projects across East Africa.</p>
+    <p class="about-text reveal">Every project we undertake reflects our commitment to <strong>quality craftsmanship, material integrity, and design innovation</strong>. From the façade to the finishing touch, we ensure your space tells a story of excellence.</p>
+    <div class="about-highlights reveal">
+      <div class="highlight"><div class="highlight-val">200+</div><div class="highlight-label">Projects Completed</div></div>
+      <div class="highlight"><div class="highlight-val">5+</div><div class="highlight-label">Years Experience</div></div>
+      <div class="highlight"><div class="highlight-val">50+</div><div class="highlight-label">Happy Clients</div></div>
+      <div class="highlight"><div class="highlight-val">EA</div><div class="highlight-label">East Africa Coverage</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Get In Touch</div>
+  <h2 class="section-title reveal">Start Your <em>Project</em> Today</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-label">WhatsApp / Call</div><div class="contact-val"><a href="https://wa.me/254704886564">+254 704 886 564</a></div></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">🎵</div>
+        <div><div class="contact-label">TikTok</div><div class="contact-val"><a href="https://www.tiktok.com/@BRIANINTERIOR254" target="_blank">@BRIANINTERIOR254</a></div></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📘</div>
+        <div><div class="contact-label">Facebook</div><div class="contact-val"><a href="https://facebook.com/BrianOtienoOchieng" target="_blank">Brian Otieno Ochieng</a></div></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📸</div>
+        <div><div class="contact-label">Instagram</div><div class="contact-val"><a href="https://instagram.com/BrianOtienoOchieng" target="_blank">Brian Otieno Ochieng</a></div></div>
+      </div>
+      <div class="contact-item reveal" style="border-bottom:none;">
+        <div class="contact-icon">𝕏</div>
+        <div><div class="contact-label">X (Twitter)</div><div class="contact-val"><a href="https://x.com/BrianOtieno" target="_blank">Brian Otieno</a></div></div>
+      </div>
+      <div class="social-links reveal">
+        <a href="https://wa.me/254704886564" target="_blank" class="social-link"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
+        <a href="https://www.tiktok.com/@BRIANINTERIOR254" target="_blank" class="social-link"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a>
+        <a href="https://facebook.com/BrianOtienoOchieng" target="_blank" class="social-link"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
+        <a href="https://instagram.com/BrianOtienoOchieng" target="_blank" class="social-link"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></a>
+      </div>
+    </div>
+
+    <div class="qr-section reveal">
+      <div class="qr-corner"></div>
+      <div class="qr-title">Scan to Chat on WhatsApp</div>
+      <div class="qr-sub">Instant quote · Fast response · Professional service</div>
+      <div class="qr-container"><canvas id="qrCanvas" width="168" height="168"></canvas></div>
+      <div class="qr-number">+254 704 886 564</div>
+      <div class="qr-hint">Point your camera at the QR code to open WhatsApp</div><br>
+      <a href="https://wa.me/254704886564?text=Hello%20Brian%20Interior%20254%2C%20I%27d%20like%20to%20inquire%20about%20your%20services." target="_blank" class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Brian <span>Interior</span> 254</div>
+  <div class="footer-divider"></div>
+  <div class="footer-text">© 2025 Brian Interior 254 · Nairobi, Kenya · All Rights Reserved</div>
+</footer>
+
+<script>
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 70);
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width='16px'; cursor.style.height='16px'; ring.style.width='46px'; ring.style.height='46px'; ring.style.borderColor='rgba(200,169,110,0.7)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width='8px'; cursor.style.height='8px'; ring.style.width='30px'; ring.style.height='30px'; ring.style.borderColor='rgba(200,169,110,0.45)'; });
+  });
+
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+  // ── REVEAL ──
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 65);
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ── PORTFOLIO FILTER ──
+  function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // ── IMAGE LOADING — show real image, hide placeholder ──
+  document.querySelectorAll('.portfolio-item img').forEach(img => {
+    const ph = img.nextElementSibling;
+    const showPh = () => { if (ph) ph.style.display = 'flex'; };
+    const hidePh = () => { if (ph) ph.style.display = 'none'; };
+    if (img.complete) { img.naturalWidth > 0 ? hidePh() : showPh(); }
+    img.addEventListener('load', hidePh);
+    img.addEventListener('error', showPh);
+  });
+
+  // ── QR CODE ──
+  window.addEventListener('load', () => {
+    const canvas = document.getElementById('qrCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const size = 168; canvas.width = size; canvas.height = size;
+    const data = ["11111110100001001011011111110","10000010110011000111010000010","10111010001100011001010111010","10111010100001011011010111010","10111010110110100001010111010","10000010011100010111010000010","11111110101010101010011111110","00000000011001100100000000000","11101110001000110111011011001","01110001100110010001101101010","10101111001001101010110110011","00110100010100011001001001010","10011011101011010100011010001","01100100110110001001100101010","11011111001001100110100010011","01010000110100011001001101000","00101110001010010101110010101","01100001010001101010000110010","01010111111010011011100011101","01110100110001100110011010010","10101011001100001001010100011","00000000100101010100010001010","11111110011010011011011101001","10000010101101000100000100110","10111010001011010101011011001","10111010110100001010100100010","10111010001010100011111001101","10000010011001011010101100010","11111110101100010110100010101"];
+    const modules = data.map(r => r.split('').map(c => c==='1'));
+    const mod = modules.length;
+    const cell = Math.floor((size - 14) / mod);
+    const off = Math.floor((size - cell * mod) / 2);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,size,size);
+    ctx.fillStyle = '#0B1929';
+    for (let r=0;r<mod;r++) for (let c=0;c<mod;c++) if (modules[r][c]) ctx.fillRect(off+c*cell, off+r*cell, cell, cell);
+  });
+</script>
+</body>
+</html>
